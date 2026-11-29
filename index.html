@@ -1,29 +1,69 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko">
     <head>
         <meta charset="utf-8" />
-        <title>cube composer</title>
-        <meta name="author" content="David Peter">
+        <title>Cube Composer - OSS 실습 에디션</title>
+        <meta name="author" content="David Peter (Modified for OSS Class)">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="A puzzle game inspired by functional programming.">
+        <meta name="description" content="함수형 프로그래밍 원리를 배우는 오픈소스 퍼즐 게임">
         <link rel="stylesheet" type="text/css" href="dist/main.css">
         <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto+Condensed:400,700">
         <link rel="icon" type="image/png" href="img/favicon-196.png" sizes="196x196">
         <link rel="icon" type="image/png" href="img/favicon-32.png" sizes="32x32">
+        
+        <style>
+            body {
+                background-color: #eef2f6 !important;
+                color: #1e293b;
+            }
+            .oss-banner {
+                background-color: #1e3a8a;
+                color: #ffffff;
+                padding: 8px 16px;
+                border-radius: 6px;
+                margin-bottom: 15px;
+                font-size: 14px;
+                display: inline-block;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            #panel {
+                background-color: #ffffff;
+                padding: 15px;
+                border-radius: 8px;
+                box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            }
+            .button {
+                background-color: #2563eb !important;
+                color: #ffffff !important;
+                border-radius: 4px;
+                padding: 6px 14px;
+            }
+            .button:hover {
+                background-color: #1d4ed8 !important;
+            }
+        </style>
     </head>
     <body>
         <div id="container">
-            <div id="logo"><img src="img/cube-composer.svg" width="200" height="35" alt="cube composer"></div>
+            <div id="logo">
+                <img src="img/cube-composer.svg" width="200" height="35" alt="cube composer">
+            </div>
+            
+            <div class="oss-banner">
+                <strong>[오픈소스SW 개론 실습 버전]</strong> 아래 블록을 드래그하여 목표 큐브를 완성해보세요!
+            </div>
+
             <div id="panel">
-                <b>Choose level:</b><br>
+                <b>레벨 선택 (Choose level):</b><br>
                 <select id="levels"></select>
-                <b>Goal:</b>
+                <br><br>
+                <b>목표 패턴 (Goal):</b>
                 <div id="goal"></div>
                 <p id="help"></p>
             </div>
             <div id="message">
-                <span id="solved" class="animated">Solved ✓</span>
-                <div class="buttons"><a id="nextlevel" class="button"><u>N</u>ext level</a></div>
+                <span id="solved" class="animated">성공! (Solved ✓)</span>
+                <div class="buttons"><a id="nextlevel" class="button">다음 레벨 (<u>N</u>ext level)</a></div>
             </div>
             <canvas id="canvas" width="1600" height="860"></canvas>
             <div id="controls">
@@ -33,25 +73,18 @@
                 <div class="controlBox right">
                     <ul id="program" class="sortable"></ul>
                     <div class="buttons">
-                        <a class="button" id="reset"><u>R</u>eset</a>
+                        <a class="button" id="reset">초기화 (<u>R</u>eset)</a>
                     </div>
                 </div>
             </div>
             <p class="footer">
-                A game by <a href="https://david-peter.de/">David Peter</a>. Source code on <a href="https://github.com/sharkdp/cube-composer">GitHub</a>.<br>
+                Original game by <a href="https://david-peter.de/">David Peter</a> (MIT License). 
+                Original source on <a href="https://github.com/sharkdp/cube-composer">GitHub</a>.<br>
+                Modified for Open Source Software Practice.<br>
                 <iframe id="ghstars" src="https://ghbtns.com/github-btn.html?user=sharkdp&amp;repo=cube-composer&amp;type=star&amp;count=true" style="width: 96px; height: 20px; border: none; overflow: hidden"></iframe>
             </p>
         </div>
 
         <script type="text/javascript" src="dist/main.js"></script>
-        <script>
-            (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-                (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-                m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-            })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-
-            ga('create', 'UA-39945208-2', 'david-peter.de');
-            ga('send', 'pageview');
-        </script>
     </body>
 </html>
